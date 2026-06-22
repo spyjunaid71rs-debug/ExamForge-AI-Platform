@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam AI</title>
+
+    <link rel="stylesheet" href="/frontend/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>📚 Exam AI</h1>
+        <!-- PDF Converter -->
+
+<div class="card converter-card">
+
+    <h2>📄 Convert Any File to PDF</h2>
+
+    <p>
+        Supports Word, PowerPoint, Excel, Images and many other formats.
+        Convert your file into PDF before uploading to ExamAI.
+    </p>
+
+    <a
+        href="https://www.freeconvert.com/pdf-converter"
+        target="_blank"
+    >
+        <button class="converter-btn">
+            Open PDF Converter
+        </button>
+    </a>
+
+</div>
+
+        <!-- Upload PDFs -->
+
+        <div class="card">
+
+            <h2>📤 Upload PDF Modules</h2>
+
+<p>
+    Only PDF files are supported.
+    Use the PDF Converter above if your file is not already a PDF.
+</p>
+
+            <input
+                type="file"
+                id="pdfFiles"
+                multiple
+            >
+
+            <button onclick="uploadPDFs()">
+                Upload PDFs
+            </button>
+
+            <p id="uploadStatus"></p>
+
+        </div>
+
+
+
+        <!-- Generate Questions -->
+
+        <div class="card">
+
+            <h2>Generate Questions</h2>
+
+            <label>2 Mark Questions</label>
+
+            <input
+                type="number"
+                id="twoMarks"
+                value="10"
+            >
+
+            <label>7 Mark Questions</label>
+
+            <input
+                type="number"
+                id="sevenMarks"
+                value="4"
+            >
+
+            <label>Exam Duration (Minutes)</label>
+
+            <input
+                type="number"
+                id="examDuration"
+                value="60"
+                min="1"
+            >
+
+            <button onclick="generateQuestions()">
+                Generate Questions
+            </button>
+
+        </div>
+
+
+
+        <!-- Generated Questions -->
+
+        <div class="card">
+
+            <h2>Generated Questions</h2>
+
+            <div id="questions"></div>
+
+            <button
+                id="downloadQuestionBtn"
+                class="hidden"
+                onclick="showDownloadPopup()"
+            >
+                Download Question Paper
+            </button>
+
+        </div>
+
+
+
+        <!-- Download Popup -->
+
+        <div
+            id="popup"
+            class="popup"
+        >
+
+            <div class="popup-content">
+
+                <h2>Exam Details</h2>
+
+                <input
+                    type="text"
+                    id="universityName"
+                    placeholder="University Name"
+                >
+
+                <input
+                    type="text"
+                    id="examCode"
+                    placeholder="Exam Code"
+                >
+
+                <input
+                    type="text"
+                    id="examName"
+                    placeholder="Exam Name"
+                >
+
+                <input
+                    type="text"
+                    id="subjectName"
+                    placeholder="Subject Name"
+                >
+
+                <input
+                    type="text"
+                    id="examTime"
+                    placeholder="Exam Time"
+                >
+
+                <button onclick="downloadQuestionPaper()">
+                    Download PDF
+                </button>
+
+                <button onclick="closePopup()">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Student Details -->
+
+        <div class="card">
+
+            <h2>Student Details</h2>
+
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Student Name"
+            >
+
+            <input
+                type="text"
+                id="rollNo"
+                placeholder="Roll Number"
+            >
+
+        </div>
+
+
+
+        <!-- Exam Timer -->
+
+        <div class="card">
+
+            <h2>Exam Timer</h2>
+
+            <h3 id="timerDisplay">
+                00:00
+            </h3>
+
+        </div>
+
+
+
+        <!-- Student Answers -->
+
+        <div class="card">
+
+            <h2>Student Answers</h2>
+
+            <div id="studentAnswerSection"></div>
+
+            <button
+                id="saveAnswersBtn"
+                onclick="saveStudentAnswers()"
+            >
+                Save Answers
+            </button>
+
+            <button
+                id="downloadStudentBtn"
+                class="hidden"
+                onclick="downloadStudentPDF()"
+            >
+                Download Student Answer PDF
+            </button>
+
+        </div>
+
+
+
+        <!-- Answer Key -->
+
+        <div class="card">
+
+            <h2>Answer Key</h2>
+
+            <button
+                id="generateAnswersBtn"
+                onclick="generateAnswers()"
+                disabled
+            >
+                Generate Answers
+            </button>
+
+            <div id="answers"></div>
+
+            <button
+                id="downloadAnswerBtn"
+                class="hidden"
+                onclick="downloadAnswerKey()"
+            >
+                Download Answer Key PDF
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="/frontend/script.js"></script>
+
+</body>
+
+</html>
